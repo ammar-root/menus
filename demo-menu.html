@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منيو إلكتروني - نموذج</title>
+<meta name="description" content="نموذج صفحة منيو إلكترونية تفتح على الموبايل: أقسام وأصناف وأسعار، ومعاها QR للطاولات.">
+<meta name="theme-color" content="#1f6f4a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="منيو إلكتروني - نموذج">
+<meta property="og:description" content="نموذج صفحة منيو إلكترونية تفتح على الموبايل">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1f6f4a;--dark:#14503a;--gold:#d9a441;--cream:#f7f4ec;--ink:#1f2420;--muted:#7d867f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo","Noto Kufi Arabic",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);-webkit-text-size-adjust:100%}
+header{background:linear-gradient(160deg,var(--dark) 0%,var(--green) 100%);color:#fff;padding:34px 18px 30px;text-align:center;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:var(--gold)}
+.badge{display:inline-block;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 12px;font-size:12px;letter-spacing:.2px;opacity:.95}
+h1{margin:12px 0 6px;font-size:34px;font-weight:900;letter-spacing:-.5px}
+p.s{margin:0;font-size:15px;opacity:.92}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 1px 6px rgba(0,0,0,.08);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;padding:9px 16px;border-radius:999px;background:#eee9dd;color:#4c554e;text-decoration:none;font-size:14px;font-weight:600}
+nav a.on{background:var(--green);color:#fff}
+main{max-width:560px;margin:auto;padding:16px 14px 40px}
+.sec-title{display:flex;align-items:center;gap:10px;margin:22px 0 4px}
+.sec-title h2{margin:0;font-size:22px;font-weight:900;color:var(--dark)}
+.sec-title .line{flex:1;height:2px;background:linear-gradient(90deg,var(--gold),rgba(217,164,65,0))}
+.sec-sub{margin:0 0 10px;color:var(--muted);font-size:13px}
+.i{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:15px 16px;margin:9px 0;box-shadow:0 1px 4px rgba(0,0,0,.06);border:1px solid rgba(0,0,0,.03)}
+.i b{display:block;font-size:17px;font-weight:700}
+.i small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.pr{font-weight:900;color:var(--green);white-space:nowrap;font-size:17px}
+.pr span{font-size:13px;font-weight:600;opacity:.8;margin-right:2px}
+.note{background:#fff8e6;border:1px dashed #e3c98a;border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:2;color:#544a3a;margin-top:26px}
+.note b{color:var(--dark)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0 8px;line-height:1.9}
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">نموذج تجريبي</div>
+  <h1>مطعم النخيل</h1>
+  <p class="s">أكل بيتي ومشاوي</p>
+</header>
+<nav><a class="on" href="#s0">مشاوي</a><a href="#s1">أكل بيتي</a><a href="#s2">ساندوتشات</a><a href="#s3">مشروبات</a><a href="#s4">حلو</a></nav>
+<main>
+
+  <div class="sec-title"><h2 id="s0">مشاوي</h2><div class="line"></div></div>
+  <p class="sec-sub">الأسعار بالجنيه المصري</p>
+  <div class="i"><div><b>شيش طاووق</b><small>مع أرز وسلطة</small></div><span class="pr">120 <span>ج</span></span></div>
+  <div class="i"><div><b>كباب وكفتة</b><small>طبق مشكل</small></div><span class="pr">140 <span>ج</span></span></div>
+  <div class="i"><div><b>ريش ضاني</b><small>بالوزن</small></div><span class="pr">180 <span>ج</span></span></div>
+  <div class="i"><div><b>نصف فرخة مشوية</b><small>مع توابل البيت</small></div><span class="pr">95 <span>ج</span></span></div>
+
+  <div class="sec-title"><h2 id="s1">أكل بيتي</h2><div class="line"></div></div>
+  <div class="i"><div><b>كشري</b><small>بالصلصة والشطة</small></div><span class="pr">35 <span>ج</span></span></div>
+  <div class="i"><div><b>ملوخية بالفراخ</b><small>مع أرز</small></div><span class="pr">80 <span>ج</span></span></div>
+  <div class="i"><div><b>محشي ورق عنب</b><small>طبق</small></div><span class="pr">65 <span>ج</span></span></div>
+  <div class="i"><div><b>بامية باللحمة</b><small>مع أرز</small></div><span class="pr">90 <span>ج</span></span></div>
+
+  <div class="sec-title"><h2 id="s2">ساندوتشات</h2><div class="line"></div></div>
+  <div class="i"><div><b>شاورما فراخ</b></div><span class="pr">45 <span>ج</span></span></div>
+  <div class="i"><div><b>شاورما لحمة</b></div><span class="pr">55 <span>ج</span></span></div>
+  <div class="i"><div><b>فلافل</b><small>ساندوتش</small></div><span class="pr">15 <span>ج</span></span></div>
+  <div class="i"><div><b>بطاطس مقلية</b><small>طبق</small></div><span class="pr">25 <span>ج</span></span></div>
+
+  <div class="sec-title"><h2 id="s3">مشروبات</h2><div class="line"></div></div>
+  <div class="i"><div><b>شاي</b></div><span class="pr">10 <span>ج</span></span></div>
+  <div class="i"><div><b>قهوة تركي</b></div><span class="pr">20 <span>ج</span></span></div>
+  <div class="i"><div><b>عصير مانجو</b><small>طازج</small></div><span class="pr">30 <span>ج</span></span></div>
+  <div class="i"><div><b>مياه معدنية</b></div><span class="pr">6 <span>ج</span></span></div>
+
+  <div class="sec-title"><h2 id="s4">حلو</h2><div class="line"></div></div>
+  <div class="i"><div><b>أم علي</b></div><span class="pr">45 <span>ج</span></span></div>
+  <div class="i"><div><b>رز بلبن</b></div><span class="pr">30 <span>ج</span></span></div>
+
+  <div class="note">
+    <b>دي صفحة نموذجية</b> عشان تشوف الشكل بس: الأصناف والأسعار هنا للتوضيح، والاسم اسم افتراضي.
+    صفحتك بتتعمل باسم مكانك ولوجو وصورك وأصنافك وأسعارك الحقيقية، بنفس الترتيب اللي تحبه.
+    ومعاها كود QR للطاولات وزرار طلب على واتساب برقمك، ولو عايز تقدر تعدّل الأصناف بعد كده.
+  </div>
+  <footer>منيو إلكتروني يفتح على الموبايل من غير أي تطبيق<br>إعداد: عمار إبراهيم</footer>
+</main>
+</body>
+</html>

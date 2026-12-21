@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14503a">
+<meta name="robots" content="noindex">
+<title>لوحة المطعم</title>
+<script src="app-config.js"></script>
+<style>
+:root{--green:#1f6f4a;--dark:#14503a;--gold:#c8942f;--cream:#f7f4ec;--ink:#1f2420;--muted:#77817a;--line:#e3ddd0;--red:#a8442f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Cairo","Noto Sans Arabic",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:16px;color:var(--ink)}
+.top{background:var(--dark);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:10}
+.top .brand{font-weight:800;font-size:16px;font-family:"Noto Kufi Arabic","Cairo",Tahoma,sans-serif}
+.top .who{font-size:11.5px;opacity:.8;text-align:left;line-height:1.4}
+.top .who button{color:#f2d9a4;font-size:11.5px;text-decoration:underline;padding:0}
+main{max-width:620px;margin:auto;padding:14px 14px 90px}
+h1{font-size:20px;margin:18px 0 6px;font-family:"Noto Kufi Arabic","Cairo",Tahoma,sans-serif}
+h2{font-size:15px;margin:0 0 10px;color:var(--dark);font-family:"Noto Kufi Arabic","Cairo",Tahoma,sans-serif}
+p.sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:13px 14px;margin:0 0 12px}
+.field{display:block;margin:9px 0}
+.field>span{display:block;font-size:12.5px;font-weight:700;color:#4c554e;margin-bottom:4px}
+.field input,.field textarea{width:100%;border:1px solid #ddd6c6;border-radius:4px;padding:10px 11px;background:#fffdf8;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(31,111,74,.13)}
+.field small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}
+.btn{display:block;width:100%;background:var(--green);color:#fff;font-weight:800;font-size:15.5px;padding:13px;border-radius:5px;text-align:center}
+.btn.ghost{background:#fff;color:var(--dark);border:1px solid #ddd6c6;font-weight:700;font-size:14px;padding:11px}
+.btn.small{width:auto;padding:8px 13px;font-size:13px;display:inline-block}
+.err{color:var(--red);font-size:13px;margin:8px 0 0;min-height:18px}
+.bar{position:sticky;bottom:0;background:var(--cream);border-top:1px solid var(--line);padding:9px 0 calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;margin-top:10px}
+.bar .state{flex:1;font-size:12px;color:var(--muted);line-height:1.5}
+.bar .state b{color:var(--dark)}
+.bar .btn{width:auto;padding:12px 18px;font-size:14.5px;flex:none}
+.sec{background:#fff;border:1px solid var(--line);border-radius:4px;margin:0 0 12px;overflow:hidden}
+.sec-head{display:flex;align-items:center;gap:8px;padding:9px 11px;background:#fbf8f1;border-bottom:1px solid var(--line)}
+.sec-head input{flex:1;border:0;background:transparent;font-weight:800;font-size:14.5px;color:var(--dark);outline:none;min-width:0}
+.sec-head .n{font-size:11px;color:var(--muted);white-space:nowrap}
+.itm{padding:10px 11px;border-bottom:1px solid #efeade}
+.itm:last-child{border-bottom:0}
+.itm .r1{display:flex;gap:7px}
+.itm .r1 input{flex:1;min-width:0;border:1px solid #e2dccd;border-radius:3px;padding:9px 10px;background:#fffdf8;font-weight:700}
+.itm .r2{display:flex;gap:7px;margin-top:6px;align-items:center}
+.itm .r2 .price{flex:0 0 108px;position:relative}
+.itm .r2 .price input{width:100%;border:1px solid #e2dccd;border-radius:3px;padding:9px 10px;background:#fffdf8;font-weight:700;text-align:center}
+.itm .r2 .price span{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:11.5px;color:var(--muted)}
+.itm .r2 .desc{flex:1;min-width:0;border:1px solid #e2dccd;border-radius:3px;padding:9px 10px;background:#fffdf8}
+.av{font-size:12px;font-weight:800;border-radius:3px;padding:8px 10px;border:1px solid #bfd7c9;background:#eaf4ee;color:var(--green);white-space:nowrap}
+.av.off{background:#fbece8;border-color:#f0d6cf;color:var(--red)}
+.del{font-size:12px;font-weight:700;color:var(--red);background:#fbece8;border:1px solid #f0d6cf;border-radius:3px;padding:8px 10px}
+.sec-foot{padding:9px 11px;background:#fbf8f1}
+.addit{font-size:13px;font-weight:800;color:var(--green);padding:7px 0}
+.tip{font-size:12px;color:var(--muted);line-height:1.9;margin:14px 0 0}
+.tip b{color:var(--dark)}
+.toast{position:fixed;inset:auto 0 74px 0;margin:auto;width:max-content;max-width:90%;background:#24312a;color:#fff;font-size:13px;padding:9px 15px;border-radius:3px;z-index:40}
+.toast.bad{background:#8a3a26}
+.switch{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13.5px;font-weight:700;color:#4c554e}
+.switch input{width:20px;height:20px;accent-color:#1f6f4a}
+.row2{display:flex;gap:10px}
+.row2>*{flex:1;min-width:0}
+a.link{color:var(--green);font-size:13px;font-weight:700;text-decoration:none;border-bottom:1px solid #bfd7c9}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">لوحة المطعم</div>
+  <div class="who" id="who"></div>
+</div>
+
+<main>
+  <section id="loginBox">
+    <h1>دخول صاحب المطعم</h1>
+    <p class="sub">الإيميل وكلمة السر اللي اتدفعوا لك مع المنيو. مفيش تسجيل جديد هنا.</p>
+    <div class="card">
+      <label class="field"><span>الإيميل</span>
+        <input id="email" type="email" autocomplete="username" inputmode="email" placeholder="name@example.com">
+      </label>
+      <label class="field"><span>كلمة السر</span>
+        <input id="pass" type="password" autocomplete="current-password" placeholder="••••••••">
+      </label>
+      <button class="btn" id="loginBtn">دخول</button>
+      <p class="err" id="loginErr"></p>
+    </div>
+    <p class="tip">لو نسيت كلمة السر، كلّم اللي عمل لك المنيو وهو يظبطها لك.</p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="card">
+      <h2>بيانات المطعم</h2>
+      <label class="field"><span>اسم المطعم</span><input id="m-name" data-meta="name"></label>
+      <label class="field"><span>سطر تحت الاسم (نوع الأكل)</span><input id="m-tagline" data-meta="tagline" placeholder="مثال: أكل بيتي ومشاوي"></label>
+      <div class="row2">
+        <label class="field"><span>رقم واتساب</span><input id="m-wa" data-meta="whatsapp" inputmode="tel" placeholder="2010xxxxxxxx"><small>بصيغة دولية بدون +</small></label>
+        <label class="field"><span>صفحة ماسنجر</span><input id="m-ms" data-meta="messenger" placeholder="اسم الصفحة"><small>اختياري</small></label>
+      </div>
+      <label class="field"><span>رسوم التوصيل (جنيه)</span><input id="m-fee" data-meta="deliveryFee" type="number" inputmode="decimal" min="0" step="1"><small>اكتب 0 لو التوصيل مجاني</small></label>
+      <label class="switch"><input type="checkbox" id="m-del" data-meta="delivery"> فيه توصيل</label>
+      <label class="switch"><input type="checkbox" id="m-pick" data-meta="pickup"> فيه استلام من المطعم</label>
+      <label class="switch"><input type="checkbox" id="m-closed" data-meta="closed"> قفل الطلب مؤقتًا</label>
+      <label class="field" id="closedNoteWrap"><span>رسالة وقت القفل</span><input id="m-closednote" data-meta="closedNote" placeholder="مثال: بنفتح تاني ٥ العصر"></label>
+    </div>
+
+    <div id="sections"></div>
+    <button class="btn ghost" id="addSection">+ قسم جديد (زي: مشاوي، مشروبات)</button>
+
+    <div class="bar">
+      <div class="state" id="state">التعديلات بتظهر للناس بعد الحفظ.</div>
+      <button class="btn" id="saveBtn">حفظ ونشر</button>
+    </div>
+
+    <p class="tip">
+      <b>المعاينة:</b> <a class="link" id="previewLink" href="index.html" target="_blank" rel="noopener">افتح المنيو زي ما الناس شايفاه</a><br>
+      أي تعديل هنا بيوصل للمنيو على النت بعد ما تدوس <b>حفظ ونشر</b>. الأصناف اللي بتقفلها بتظهر «خلص» ومحدش يقدر يطلبها.
+    </p>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var CFG = window.MENU_CFG || {};
+  var API = "https://identitytoolkit.googleapis.com/v1/accounts:";
+  var TOKEN_API = "https://securetoken.googleapis.com/v1/token";
+  var AUTH_KEY = "menu:auth:" + (CFG.slug || "menu");
+  var DRAFT_KEY = "menu:draft:" + (CFG.slug || "menu");
+
+  var $ = function(id){ return document.getElementById(id); };
+  var state = null, dirty = false, auth = null;
+
+  /* ---------- أدوات ---------- */
+  function toast(msg, bad){
+    var t = document.createElement("div");
+    t.className = "toast" + (bad ? " bad" : "");
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function(){ t.remove(); }, 2200);
+  }
+  function uid(p){ return p + Date.now().toString(36) + Math.floor(Math.random()*900+100).toString(36); }
+  function num(v){ var n = Number(String(v).replace(/[^\d.]/g, "")); return isFinite(n) ? n : 0; }
+  function dbUrl(){
+    var base = String(CFG.dbUrl || "").replace(/\/+$/, "");
+    return base + "/menus/" + encodeURIComponent(CFG.slug || "") + ".json";
+  }
+  function saveAuth(a){ auth = a; try{ localStorage.setItem(AUTH_KEY, JSON.stringify(a)); }catch(e){} }
+  function loadAuth(){ try{ auth = JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); }catch(e){ auth = null; } return auth; }
+  function clearAuth(){ auth = null; try{ localStorage.removeItem(AUTH_KEY); }catch(e){} }
+
+  function signIn(email, pass){
+    return fetch(API + "signInWithPassword?key=" + CFG.apiKey, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({email:email, password:pass, returnSecureToken:true})
+    }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+      .then(function(res){
+        if(!res.ok){
+          var m = (res.j && res.j.error && res.j.error.message) || "";
+          if(m.indexOf("INVALID_LOGIN") >= 0 || m.indexOf("INVALID_PASSWORD") >= 0 || m.indexOf("EMAIL_NOT_FOUND") >= 0)
+            throw new Error("الإيميل أو كلمة السر غلط");
+          if(m.indexOf("TOO_MANY") >= 0) throw new Error("محاولات كتير — استنى شوية وجرب تاني");
+          if(m.indexOf("OPERATION_NOT_ALLOWED") >= 0) throw new Error("الدخول بالإيميل مش مفعّل على المشروع");
+          throw new Error("مش قادر أدخل دلوقتي — جرب تاني");
+        }
+        saveAuth({ id: res.j.idToken, rt: res.j.refreshToken, exp: Date.now() + (num(res.j.expiresIn) - 30) * 1000, email: res.j.email });
+        return auth;
+      });
+  }
+  function token(){
+    if(!auth) return Promise.reject(new Error("مش مسجل دخول"));
+    if(Date.now() < auth.exp) return Promise.resolve(auth.id);
+    return fetch(TOKEN_API + "?key=" + CFG.apiKey, {
+      method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"},
+      body:"grant_type=refresh_token&refresh_token=" + encodeURIComponent(auth.rt)
+    }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+      .then(function(res){
+        if(!res.ok) throw new Error("انتهت الجلسة — سجل دخول تاني");
+        saveAuth({ id: res.j.id_token, rt: res.j.refresh_token, exp: Date.now() + (num(res.j.expires_in) - 30) * 1000, email: auth.email });
+        return auth.id;
+      });
+  }
+
+  /* ---------- النموذج ---------- */
+  function blankItem(){ return { id: uid("i"), name:"", desc:"", price:0, available:true }; }
+  function blankSection(){ return { id: uid("s"), title:"قسم جديد", sub:"", items:[blankItem()] }; }
+
+  function renderMeta(){
+    var m = state.meta;
+    $("m-name").value = m.name || "";
+    $("m-tagline").value = m.tagline || "";
+    $("m-wa").value = m.whatsapp || "";
+    $("m-ms").value = m.messenger || "";
+    $("m-fee").value = (m.deliveryFee || 0);
+    $("m-del").checked = m.delivery !== false;
+    $("m-pick").checked = m.pickup !== false;
+    $("m-closed").checked = !!m.closed;
+    $("m-closednote").value = m.closedNote || "";
+    $("closedNoteWrap").hidden = !m.closed;
+  }
+
+  function renderSections(){
+    var box = $("sections");
+    box.innerHTML = "";
+    state.sections.forEach(function(sec, si){
+      var el = document.createElement("div");
+      el.className = "sec";
+      el.setAttribute("data-si", si);
+      var head = document.createElement("div");
+      head.className = "sec-head";
+      head.innerHTML = '<input class="st" placeholder="اسم القسم"><span class="n"></span><button class="del" data-act="delsec">حذف القسم</button>';
+      head.querySelector(".st").value = sec.title || "";
+      head.querySelector(".st").setAttribute("data-si", si);
+      head.querySelector(".st").addEventListener("input", function(){ sec.title = this.value; touch(); });
+      head.querySelector(".n").textContent = (sec.items.length) + " صنف";
+      head.querySelector('[data-act="delsec"]').addEventListener("click", function(){
+        if(!confirm("تحذف القسم «" + (sec.title || "") + "» وكل الأصناف اللي جواه؟")) return;
+        state.sections.splice(si, 1); renderSections(); touch();
+      });
+      el.appendChild(head);
+
+      sec.items.forEach(function(it, ii){
+        var row = document.createElement("div");
+        row.className = "itm";
+        row.innerHTML =
+          '<div class="r1"><input class="nm" placeholder="اسم الصنف"></div>' +
+          '<div class="r2">' +
+            '<div class="price"><input class="pr" type="number" inputmode="decimal" min="0" step="1"><span>جنيه</span></div>' +
+            '<input class="desc" placeholder="وصف (اختياري)">' +
+          '</div>' +
+          '<div class="r2" style="margin-top:6px">' +
+            '<button class="av">متاح</button><button class="del">حذف الصنف</button>' +
+          '</div>';
+        var nm = row.querySelector(".nm"), pr = row.querySelector(".pr"), ds = row.querySelector(".desc"), av = row.querySelector(".av");
+        nm.value = it.name || ""; pr.value = (it.price === 0 || it.price) ? it.price : ""; ds.value = it.desc || "";
+        nm.addEventListener("input", function(){ it.name = this.value; touch(); });
+        pr.addEventListener("input", function(){ it.price = num(this.value); touch(); });
+        ds.addEventListener("input", function(){ it.desc = this.value; touch(); });
+        function paint(){ av.textContent = it.available === false ? "خلص" : "متاح"; av.classList.toggle("off", it.available === false); row.style.opacity = it.available === false ? .72 : 1; }
+        av.addEventListener("click", function(){ it.available = (it.available === false); paint(); touch(); });
+        row.querySelector(".del").addEventListener("click", function(){
+          if(!confirm("تحذف «" + (it.name || "الصنف") + "» من المنيو؟")) return;
+          sec.items.splice(ii, 1); renderSections(); touch();
+        });
+        paint();
+        el.appendChild(row);
+      });
+
+      var foot = document.createElement("div");
+      foot.className = "sec-foot";
+      var add = document.createElement("button");
+      add.className = "addit";
+      add.textContent = "+ صنف جديد في " + (sec.title || "القسم");
+      add.addEventListener("click", function(){ sec.items.push(blankItem()); renderSections(); touch(); });
+      foot.appendChild(add);
+      el.appendChild(foot);
+      box.appendChild(el);
+    });
+  }
+
+  function touch(){
+    dirty = true;
+    $("state").innerHTML = "فيه تعديلات مش منشورة — دوس <b>حفظ ونشر</b>.";
+  }
+
+  function stamp(){
+    if(!state.meta.updatedAt) return "لسه ماتنشرش";
+    var d = new Date(state.meta.updatedAt);
+    return "آخر نشر: " + d.toLocaleString("ar-EG", {day:"numeric", month:"short", hour:"numeric", minute:"2-digit"});
+  }
+
+  function render(){ renderMeta(); renderSections(); dirty = false; $("state").textContent = stamp(); }
+
+  /* ---------- تحميل / حفظ ---------- */
+  function loadRemote(){
+    return fetch(dbUrl(), {cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("read " + r.status); return r.json(); })
+      .then(function(d){ if(d && d.meta && d.sections) return d; return null; })
+      .catch(function(){ return null; });
+  }
+
+  function save(){
+    if(!state) return;
+    var clean = { meta: state.meta, sections: state.sections };
+    clean.meta.updatedAt = Date.now();
+    $("saveBtn").disabled = true;
+    $("state").textContent = "بنحفظ…";
+    token().then(function(t){
+      return fetch(dbUrl() + "?auth=" + encodeURIComponent(t), {
+        method:"PUT", headers:{"Content-Type":"application/json"}, body: JSON.stringify(clean)
+      }).then(function(r){
+        if(!r.ok) return r.text().then(function(x){ throw new Error("save " + r.status + " " + x.slice(0, 160)); });
+        return r.json();
+      });
+    }).then(function(){
+      state.meta.updatedAt = clean.meta.updatedAt;
+      dirty = false;
+      $("state").textContent = stamp();
+      toast("تم الحفظ — المنيو اتحدث للناس");
+    }).catch(function(e){
+      $("state").textContent = "الحفظ مافيش";
+      toast(String(e.message || e).indexOf("401") >= 0 || String(e.message).indexOf("403") >= 0 ? "مش مسموح للحساب ده يعدل — راجع اللي عمل لك المنيو" : "مش قادر أحفظ — اتأكد من النت وجرب تاني", true);
+    }).then(function(){ $("saveBtn").disabled = false; });
+  }
+
+  /* ---------- أحداث ---------- */
+  $("loginBtn").addEventListener("click", function(){
+    var e = $("email").value.trim(), p = $("pass").value;
+    $("loginErr").textContent = "";
+    if(!e || !p){ $("loginErr").textContent = "اكتب الإيميل وكلمة السر"; return; }
+    $("loginBtn").disabled = true;
+    signIn(e, p).then(function(){
+      $("pass").value = "";
+      start();
+    }).catch(function(err){
+      $("loginErr").textContent = err.message || "مش قادر أدخل";
+    }).then(function(){ $("loginBtn").disabled = false; });
+  });
+  $("pass").addEventListener("keydown", function(e){ if(e.key === "Enter") $("loginBtn").click(); });
+
+  $("saveBtn").addEventListener("click", save);
+
+  $("addSection").addEventListener("click", function(){
+    state.sections.push(blankSection()); renderSections(); touch();
+    window.scrollTo({top: document.body.scrollHeight, behavior:"smooth"});
+  });
+
+  document.querySelectorAll("[data-meta]").forEach(function(el){
+    el.addEventListener("input", function(){
+      var k = el.getAttribute("data-meta");
+      if(el.type === "checkbox") state.meta[k] = el.checked;
+      else if(k === "deliveryFee") state.meta[k] = num(el.value);
+      else state.meta[k] = el.value;
+      if(k === "closed") $("closedNoteWrap").hidden = !el.checked;
+      touch();
+    });
+    el.addEventListener("change", function(){ if(el.type === "checkbox") el.dispatchEvent(new Event("input")); });
+  });
+
+  window.addEventListener("beforeunload", function(e){
+    if(dirty){ e.preventDefault(); e.returnValue = ""; }
+  });
+
+  /* ---------- بداية ---------- */
+  function start(){
+    $("loginBox").hidden = true;
+    $("app").hidden = false;
+    $("who").innerHTML = (auth && auth.email ? auth.email + "<br>" : "") + '<button id="outBtn">خروج</button>';
+    $("outBtn").addEventListener("click", function(){ clearAuth(); location.reload(); });
+    loadRemote().then(function(d){
+      if(d){ state = d; }
+      else {
+        try{ state = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); }catch(e){ state = null; }
+        if(!state) state = { meta:{ name:"", tagline:"", whatsapp:"", messenger:"", currency:"ج", deliveryFee:0, delivery:true, pickup:true, closed:false, closedNote:"", updatedAt:0 }, sections:[blankSection()] };
+        toast("مفيش منيو محفوظ — دي نسخة جديدة فاضية");
+      }
+      if(!state.meta.currency) state.meta.currency = "ج";
+      render();
+    });
+  }
+
+  loadAuth();
+  if(auth && auth.rt){
+    token().then(function(){ start(); }).catch(function(){ clearAuth(); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قائمة الطعام</title>
+
+<!-- ================= عدّل من هنا فقط ================= -->
+<script>
+window.SHOP = {
+  name: "مطعم النموذج",
+  tagline: "مشاوي وطواجن على الفحم",
+  logoText: "م",
+  phone: "01000000000",
+  whatsapp: "201000000000",
+  address: "شارع الجمهورية، كفر الشيخ",
+  hours: "يوميًا 12 ظهرًا – 1 صباحًا",
+  currency: "ج.م",
+  offer: "سطر عرض تجريبي — استبدله بعرضك الحقيقي (مثال: عرض على أول طلب)",
+  categories: [
+    { name: "المشاوي", items: [
+      { name: "كباب لحم", desc: "لحم بلدي مفروم على الفحم مع سلطة وخبز", price: 180 },
+      { name: "شيش طاووق", desc: "صدور دجاج متبلة بالزبادي والليمون", price: 150 },
+      { name: "ريش ضاني", desc: "ريش مشوية مع أرز بالشعرية", price: 220 },
+      { name: "كفتة", desc: "كفتة مشوية مع طحينة", price: 160 }
+    ]},
+    { name: "الطواجن", items: [
+      { name: "طاجن بطاطس باللحمة", desc: "طاجن فخار في الفرن", price: 140 },
+      { name: "طاجن مكرونة بالبشاميل", desc: "بشاميل بلدي", price: 95 },
+      { name: "طاجن ورق عنب", desc: "ورق عنب بالكوارع", price: 130 }
+    ]},
+    { name: "المقبلات", items: [
+      { name: "طحينة", desc: "طحينة بالليمون", price: 20 },
+      { name: "سلطة بلدي", desc: "طماطم وخيار وبصل", price: 25 },
+      { name: "بابا غنوج", desc: "باذنجان مشوي", price: 30 }
+    ]},
+    { name: "المشروبات", items: [
+      { name: "شاي", desc: "", price: 10 },
+      { name: "مياه", desc: "", price: 7 }
+    ]}
+  ]
+};
+</script>
+<!-- ================= نهاية الإعدادات ================= -->
+
+<style>
+  :root{
+    --ink:#1c1917; --muted:#78716c; --line:#ece7e1; --bg:#faf7f2;
+    --card:#ffffff; --brand:#9a3412; --brand-soft:#fdf0e7; --gold:#b45309;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); line-height:1.65;
+    font-family:"Noto Kufi Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:560px;margin:0 auto;background:var(--card);min-height:100vh;padding-bottom:32px;box-shadow:0 0 0 1px rgba(0,0,0,.03)}
+  .hero{padding:28px 20px 18px;text-align:center;background:
+     radial-gradient(120% 90% at 50% -20%, var(--brand-soft) 0%, #fff 62%)}
+  .logo{
+    width:74px;height:74px;margin:0 auto 12px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--brand);color:#fff;font-size:32px;font-weight:700;
+    box-shadow:0 6px 18px rgba(154,52,18,.25)
+  }
+  h1{margin:0;font-size:26px;letter-spacing:0}
+  .tag{margin:6px 0 0;color:var(--muted);font-size:14px}
+  .meta{margin-top:10px;font-size:13px;color:var(--brand);font-weight:600}
+  .offer{
+    margin:16px 16px 0;padding:12px 14px;border-radius:14px;
+    background:linear-gradient(90deg,#fff7ed,#ffedd5);
+    border:1px dashed #fdba74;font-size:14px;display:flex;gap:10px;align-items:flex-start
+  }
+  .offer-tag{
+    flex:0 0 auto;background:var(--gold);color:#fff;font-size:12px;font-weight:700;
+    padding:2px 10px;border-radius:999px;margin-top:2px
+  }
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:16px 16px 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;text-decoration:none;color:var(--brand);background:var(--brand-soft);
+    border:1px solid #f6d7c3;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600
+  }
+  .cat{padding:18px 16px 4px}
+  .cat h2{
+    margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:10px;color:var(--brand)
+  }
+  .cat h2:after{content:"";flex:1;height:1px;background:var(--line)}
+  .items{list-style:none;margin:0;padding:0}
+  .item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:0}
+  .it-main{flex:1;min-width:0}
+  .it-name{display:block;font-weight:700;font-size:15.5px}
+  .it-desc{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .price{
+    flex:0 0 auto;font-weight:800;font-size:14.5px;color:var(--brand);
+    background:var(--brand-soft);border-radius:10px;padding:5px 10px;white-space:nowrap
+  }
+  .foot{margin:22px 16px 0;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+  .foot a{display:inline-block;margin-bottom:6px;color:var(--brand);font-weight:700;text-decoration:none;font-size:15px}
+</style>
+
+<style>
+  .demo-bar{
+    background:#111827;color:#f9fafb;text-align:center;
+    font:600 11.5px/1.6 "Noto Kufi Arabic",system-ui,Tahoma,Arial,sans-serif;
+    padding:6px 10px;letter-spacing:.2px
+  }
+</style>
+</head>
+<body>
+<div class="demo-bar">نموذج تجريبي — الأسماء والأرقام والأسعار بيانات وهمية</div>
+<div class="wrap" id="app"></div>
+<script>
+  var S = window.SHOP;
+  function money(n){ return Number(n).toLocaleString('en-US') + ' ' + S.currency; }
+  function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  var h = '';
+  h += '<header class="hero">';
+  h +=   '<div class="logo">' + esc(S.logoText) + '</div>';
+  h +=   '<h1>' + esc(S.name) + '</h1>';
+  h +=   '<p class="tag">' + esc(S.tagline) + '</p>';
+  h +=   '<div class="meta">' + esc(S.hours) + '</div>';
+  h += '</header>';
+  if (S.offer) h += '<div class="offer"><span class="offer-tag">عرض</span><span>' + esc(S.offer) + '</span></div>';
+  h += '<nav class="chips">';
+  S.categories.forEach(function(c, i){ h += '<a class="chip" href="#c' + i + '">' + esc(c.name) + '</a>'; });
+  h += '</nav>';
+  S.categories.forEach(function(c, i){
+    h += '<section class="cat" id="c' + i + '"><h2>' + esc(c.name) + '</h2><ul class="items">';
+    c.items.forEach(function(it){
+      h += '<li class="item"><div class="it-main"><span class="it-name">' + esc(it.name) + '</span>';
+      if (it.desc) h += '<span class="it-desc">' + esc(it.desc) + '</span>';
+      h += '</div><span class="price">' + money(it.price) + '</span></li>';
+    });
+    h += '</ul></section>';
+  });
+  h += '<footer class="foot"><a href="tel:' + esc(S.phone) + '">اتصل: ' + esc(S.phone) + '</a><div>' + esc(S.address) + '</div></footer>';
+  document.getElementById('app').innerHTML = h;
+</script>
+</body>
+</html>

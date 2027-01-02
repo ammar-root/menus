@@ -70,10 +70,9 @@ window.SHOP = {
 </style>
 
 <style>
-  .demo-bar{
-    background:#111827;color:#f9fafb;text-align:center;
-    font:600 11.5px/1.6 "Noto Kufi Arabic",system-ui,Tahoma,Arial,sans-serif;
-    padding:6px 10px;letter-spacing:.2px
+  .demo-foot{
+    margin:18px 16px 0;padding:12px 4px 0;border-top:1px solid rgba(0,0,0,.08);
+    text-align:center;color:#6b7280;font:600 11.5px/1.7 "Noto Kufi Arabic",system-ui,Tahoma,Arial,sans-serif
   }
 </style>
 </head>
@@ -103,7 +102,7 @@ window.SHOP = {
   h += '<div class="actions"><a class="call" href="tel:' + esc(S.phone) + '">اتصل الآن</a>';
   h += '<a class="wa" href="https://wa.me/' + esc(S.whatsapp) + '">واتساب</a></div>';
   h += '<div class="foot">' + esc(S.phone) + '</div>';
-  document.getElementById('app').innerHTML = h;
+  document.getElementById('app').innerHTML = h + '<div class="demo-foot">نموذج تجريبي — هذه الصفحة تُخصَّص لمتجر حقيقي: الاسم والأرقام والأسعار والعروض كلها في مكان واحد أعلى الملف.</div>';
 </script>
 </body>
 </html>

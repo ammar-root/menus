@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قائمة الكافيه</title>
+
+<!-- ================= عدّل من هنا فقط ================= -->
+<script>
+window.SHOP = {
+  name: "كافيه النموذج",
+  tagline: "قهوة مختصة وحلويات",
+  logoText: "ق",
+  phone: "01000000000",
+  whatsapp: "201000000000",
+  address: "شارع الجيش، كفر الشيخ",
+  hours: "يوميًا 9 صباحًا – 12 منتصف الليل",
+  currency: "ج.م",
+  offer: "",
+  categories: [
+    { name: "ساخن", items: [
+      { name: "إسبريسو", desc: "دبل شوت", price: 35 },
+      { name: "أمريكانو", desc: "ساخن أو مثلج", price: 40 },
+      { name: "كابتشينو", desc: "لبن مبخر ورغوة", price: 50 },
+      { name: "لاتيه", desc: "", price: 50 },
+      { name: "فلات وايت", desc: "شوتين مع لبن", price: 55 },
+      { name: "شاي أخضر", desc: "", price: 25 }
+    ]},
+    { name: "بارد", items: [
+      { name: "آيس لاتيه", desc: "", price: 55 },
+      { name: "آيس سبانيش لاتيه", desc: "حليب مكثف", price: 65 },
+      { name: "فرابتشينو", desc: "كريمة", price: 70 },
+      { name: "عصير برتقال", desc: "طازج", price: 45 }
+    ]},
+    { name: "حلويات", items: [
+      { name: "تشيز كيك", desc: "قطعة", price: 55 },
+      { name: "براوني", desc: "مع آيس كريم", price: 60 },
+      { name: "كرواسون", desc: "زبدة", price: 30 }
+    ]},
+    { name: "سندوتشات", items: [
+      { name: "كلوب ساندوتش", desc: "", price: 75 },
+      { name: "توست جبنة", desc: "", price: 45 }
+    ]}
+  ]
+};
+</script>
+<!-- ================= نهاية الإعدادات ================= -->
+
+<style>
+  :root{ --ink:#2b2a27; --muted:#7c7a72; --bg:#f4f1ec; --card:#fffdfa; --brand:#3f5d4b; --line:#e6e0d6; }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); line-height:1.7;
+    font-family:"Noto Naskh Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,Arial,serif;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:600px;margin:0 auto;background:var(--card);min-height:100vh;padding:0 0 28px}
+  .hero{padding:30px 22px 20px;text-align:center;border-bottom:1px solid var(--line)}
+  .mark{
+    width:52px;height:52px;margin:0 auto 14px;border-radius:50%;
+    border:1px solid var(--brand);color:var(--brand);
+    display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700
+  }
+  h1{margin:0;font-size:23px;font-weight:700;letter-spacing:.2px}
+  .tag{margin:6px 0 0;color:var(--muted);font-size:13.5px}
+  .meta{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.9}
+  .meta b{color:var(--brand);font-weight:600}
+  .offer{margin:16px 18px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13.5px;color:var(--brand)}
+  .cat{padding:22px 18px 0}
+  .cat h2{
+    margin:0 0 12px;font-size:15px;font-weight:700;color:var(--brand);
+    text-transform:none;letter-spacing:.4px;display:flex;align-items:center;gap:12px
+  }
+  .cat h2:after{content:"";flex:1;height:1px;background:var(--line)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;grid-auto-rows:minmax(74px,auto)}
+  .it{padding:8px 0;border-bottom:1px dotted var(--line)}
+  .nm{display:block;font-size:14.5px;font-weight:600}
+  .ds{display:block;font-size:11.5px;color:var(--muted)}
+  .pr{display:block;font-size:13px;color:var(--brand);font-weight:600;margin-top:1px}
+  .foot{margin:26px 18px 0;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:12.5px;color:var(--muted)}
+  .foot a{color:var(--brand);text-decoration:none;font-weight:700}
+</style>
+
+<style>
+  .demo-bar{
+    background:#111827;color:#f9fafb;text-align:center;
+    font:600 11.5px/1.6 "Noto Kufi Arabic",system-ui,Tahoma,Arial,sans-serif;
+    padding:6px 10px;letter-spacing:.2px
+  }
+</style>
+</head>
+<body>
+<div class="demo-bar">نموذج تجريبي — الأسماء والأرقام والأسعار بيانات وهمية</div>
+<div class="wrap" id="app"></div>
+<script>
+  var S = window.SHOP;
+  function money(n){ return Number(n).toLocaleString('en-US') + ' ' + S.currency; }
+  function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  var h = '<header class="hero"><div class="mark">' + esc(S.logoText) + '</div>';
+  h += '<h1>' + esc(S.name) + '</h1><p class="tag">' + esc(S.tagline) + '</p>';
+  h += '<div class="meta"><b>' + esc(S.hours) + '</b><br>' + esc(S.address) + '</div></header>';
+  if (S.offer) h += '<div class="offer">' + esc(S.offer) + '</div>';
+  S.categories.forEach(function(c){
+    h += '<section class="cat"><h2>' + esc(c.name) + '</h2><div class="grid">';
+    c.items.forEach(function(it){
+      h += '<div class="it"><span class="nm">' + esc(it.name) + '</span>';
+      if (it.desc) h += '<span class="ds">' + esc(it.desc) + '</span>';
+      h += '<span class="pr">' + money(it.price) + '</span></div>';
+    });
+    h += '</div></section>';
+  });
+  h += '<footer class="foot"><a href="tel:' + esc(S.phone) + '">' + esc(S.phone) + '</a></footer>';
+  document.getElementById('app').innerHTML = h;
+</script>
+</body>
+</html>

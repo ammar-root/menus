@@ -1,53 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>نماذج أعمال - عمار إبراهيم</title>
+<title>نماذج صفحات جاهزة</title>
 <style>
-  :root{--ink:#12232e;--muted:#5f7784;--line:#e4ebef;--brand:#0f6f6c;--bg:#f5f8f9}
+  :root{--ink:#14181f;--muted:#667085;--bg:#f6f7f9;--card:#fff;--line:#e6e8ee;--brand:#0f4c81}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
-  .wrap{max-width:680px;margin:0 auto;background:#fff;min-height:100vh}
-  header{background:var(--brand);color:#fff;padding:28px 22px}
-  header h1{margin:0;font-size:24px}
-  header p{margin:8px 0 0;font-size:15px;opacity:.92}
-  section{padding:20px 22px 34px}
-  .card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px;transition:.15s}
-  .card:hover{border-color:var(--brand);transform:translateY(-1px)}
-  .card h2{margin:0 0 6px;font-size:18px;color:var(--brand)}
-  .card p{margin:0;color:var(--muted);font-size:14.5px}
-  .badge{display:inline-block;background:#eef6f5;color:var(--brand);font-size:12px;padding:2px 10px;border-radius:20px;margin-bottom:8px}
-  footer{padding:16px 22px 30px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);line-height:1.7;
+    font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:26px 16px 40px}
+  h1{margin:0 0 6px;font-size:23px}
+  .sub{margin:0 0 4px;color:var(--muted);font-size:14px}
+  .note{margin:14px 0 22px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:#475467}
+  .card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:16px;margin-bottom:12px}
+  .card:active{transform:scale(.995)}
+  .row{display:flex;align-items:center;gap:12px}
+  .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:#eef4fb;color:var(--brand);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  .t{font-weight:700;font-size:16px}
+  .d{color:var(--muted);font-size:13px;margin-top:2px}
+  .go{margin-inline-start:auto;color:var(--brand);font-weight:700;font-size:13px;white-space:nowrap}
+  footer{margin-top:22px;color:var(--muted);font-size:12px;text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>نماذج أعمال</h1>
-    <p>عمار إبراهيم — صفحات منيو رقمية وصفحات تعريفية وفيديوهات قصيرة</p>
-  </header>
-  <section>
-    <a class="card" href="demo-menu.html">
-      <span class="badge">منيو رقمي</span>
-      <h2>منيو مطعم إلكتروني</h2>
-      <p>أقسام وأصناف وأسعار، يفتح على الموبايل من QR على الترابيزة، وطلب على واتساب.</p>
-    </a>
-    <a class="card" href="demo-clinic.html">
-      <span class="badge">صفحة تعريفية</span>
-      <h2>صفحة عيادة أو مركز</h2>
-      <p>الخدمات والمواعيد والموقع وزرار واتساب واتصال، مناسبة للعيادات والصيدليات والمحلات.</p>
-    </a>
-    <div class="card" style="cursor:default">
-      <span class="badge">فيديو قصير</span>
-      <h2>ريلز ومونتاج</h2>
-      <p>فيديوهات قصيرة للمكان والأصناف، مقاس طولي جاهز للنشر على انستجرام وتيك توك. العينة تتبعت على واتساب.</p>
-    </div>
-  </section>
-  <footer>
-    النماذج دي توضيحية، الأسماء والأرقام فيها افتراضية ومش تابعة لمكان حقيقي. عمار إبراهيم — كفر الشيخ.
-  </footer>
+  <h1>نماذج صفحات جاهزة</h1>
+  <p class="sub">خمسة نماذج — كل واحد صفحة واحدة تعمل على الموبايل</p>
+  <div class="note">
+    هذه صفحات عرض فقط: الأسماء والأرقام والأسعار والعروض كلها بيانات وهمية، وليست لمتجر حقيقي.
+    الهدف منها إظهار الشكل والترتيب قبل التخصيص.
+  </div>
+
+  <a class="card" href="demo-restaurant.html">
+    <div class="row"><div class="num">1</div><div><div class="t">منيو مطعم</div>
+    <div class="d">أقسام، اسم الطبق، وصف، سعر، وشريط عرض في الأعلى</div></div><div class="go">اعرض</div></div>
+  </a>
+
+  <a class="card" href="demo-koshary.html">
+    <div class="row"><div class="num">2</div><div><div class="t">منيو كشري وأكل سريع</div>
+    <div class="d">أسعار كبيرة، صفوف مضغوطة، وزر اتصال ثابت في الأسفل</div></div><div class="go">اعرض</div></div>
+  </a>
+
+  <a class="card" href="demo-cafe.html">
+    <div class="row"><div class="num">3</div><div><div class="t">منيو كافيه</div>
+    <div class="d">المشروبات أولًا، عمودان، شكل هادي</div></div><div class="go">اعرض</div></div>
+  </a>
+
+  <a class="card" href="demo-clinic.html">
+    <div class="row"><div class="num">4</div><div><div class="t">صفحة عيادة</div>
+    <div class="d">اسم الطبيب، المواعيد، الخدمات، العنوان، وزر تواصل</div></div><div class="go">اعرض</div></div>
+  </a>
+
+  <a class="card" href="demo-pharmacy.html">
+    <div class="row"><div class="num">5</div><div><div class="t">صفحة صيدلية</div>
+    <div class="d">المواعيد، ملاحظة التوصيل، التليفون، وزر واتساب</div></div><div class="go">اعرض</div></div>
+  </a>
+
+  <footer>كل صفحة ملف HTML واحد مستقل، بلا صور خارجية وبلا خطوط خارجية.</footer>
 </div>
 </body>
 </html>
